@@ -34,7 +34,7 @@
 # 1. Cài đặt công cụ, môi trường và các thư viện cần thiết
 
 ## 1.1. Clone project.
-git clone https://github.com/danglehoanganh/DangLeHoangAnh-TTDN-16-01-N11.git
+git clone https://github.com/Vuhai2005/Nh-m-11_CNTT-17-12.git
 git checkout 
 
 ## 1.2. cài đặt các thư viện cần thiết
