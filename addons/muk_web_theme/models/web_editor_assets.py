@@ -39,12 +39,16 @@ class ScssEditor(models.AbstractModel):
     def _get_variable(self, content, variable):
         regex = r'{0}\:?\s(.*?);'.format(variable)
         value = re.search(regex, content)
-        return value and value.group(1)
+        return value and value.group(1) if value else None
 
     def _get_variables(self, content, variables):
+        if isinstance(content, bytes):
+            content = content.decode('utf-8')
         return {var: self._get_variable(content, var) for var in variables}
 
     def _replace_variables(self, content, variables):
+        if isinstance(content, bytes):
+            content = content.decode('utf-8')
         for variable in variables:
             variable_content = '{0}: {1};'.format(
                 variable['name'],
@@ -52,7 +56,7 @@ class ScssEditor(models.AbstractModel):
             )
             regex = r'{0}\:?\s(.*?);'.format(variable['name'])
             content = re.sub(regex, variable_content, content)
-        return content
+        return content.encode('utf-8') if isinstance(content, str) else content
 
     # ----------------------------------------------------------
     # Functions
@@ -63,9 +67,12 @@ class ScssEditor(models.AbstractModel):
         content = self.get_asset_content(custom_url)
         if not content:
             content = self.get_asset_content(url)
-        return self._get_variables(content.decode('utf-8'), variables)
+        if content:
+            return self._get_variables(content, variables)
+        return {var: None for var in variables}
     
     def replace_variables_values(self, url, bundle, variables):
-        original = self.get_asset_content(url).decode('utf-8')
-        content = self._replace_variables(original, variables)
-        self.save_asset(url, bundle, content, 'scss')
+        original = self.get_asset_content(url)
+        if original:
+            content = self._replace_variables(original, variables)
+            self.save_asset(url, bundle, content, 'scss')
