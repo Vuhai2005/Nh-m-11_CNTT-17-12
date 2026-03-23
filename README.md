@@ -31,16 +31,6 @@
 </div>
 
 
-
-## 👥 Thành viên nhóm 11
-
-| No. | Name          |
-|-----|---------------|
-| 1   | Đặng Lê Hoàng Anh  |
-| 2   | Mai Đức Hòa    |
-| 3   | Nguyễn Khôi Nguyên      |
-
-
 # 1. Cài đặt công cụ, môi trường và các thư viện cần thiết
 
 ## 1.1. Clone project.
